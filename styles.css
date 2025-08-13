@@ -1,0 +1,800 @@
+/* ===================================
+   AOTEAROA PLANTS DATABASE - CSS STYLES
+   Educational vanilla CSS implementation
+   =================================== */
+
+/* ===================================
+   1. CSS CUSTOM PROPERTIES (VARIABLES)
+   Centralized color system and design tokens
+   =================================== */
+:root {
+  /* Color Palette - Inspired by New Zealand's natural landscapes */
+  --primary-dark-moss: #536A3A;      /* Deep forest green */
+  --primary-black: #181A13;          /* Rich dark text */
+  --secondary-dark-green: #27331F;   /* Dark accent green */
+  --neutral-slate: #70798C;          /* Muted blue-gray */
+  --accent-light-orange: #FCD0A1;    /* Warm highlight color */
+  --white: #FFFFFF;                  /* Pure white */
+  --light-gray: #F5F5F5;            /* Soft background gray */
+  
+  /* Typography Scale */
+  --font-family: 'Mulish', system-ui, -apple-system, sans-serif;
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  
+  /* Spacing System - 8px base unit for consistent spacing */
+  --spacing-xs: 0.5rem;    /* 8px */
+  --spacing-sm: 1rem;      /* 16px */
+  --spacing-md: 1.5rem;    /* 24px */
+  --spacing-lg: 2rem;      /* 32px */
+  --spacing-xl: 3rem;      /* 48px */
+  --spacing-xxl: 4rem;     /* 64px */
+  
+  /* Border Radius */
+  --border-radius-sm: 4px;
+  --border-radius-md: 8px;
+  --border-radius-lg: 12px;
+  
+  /* Shadows */
+  --shadow-light: 0 2px 8px rgba(24, 26, 19, 0.1);
+  --shadow-medium: 0 4px 16px rgba(24, 26, 19, 0.15);
+  --shadow-heavy: 0 8px 32px rgba(24, 26, 19, 0.2);
+  
+  /* Transitions */
+  --transition-fast: 0.2s ease;
+  --transition-medium: 0.3s ease;
+  --transition-slow: 0.5s ease;
+}
+
+/* ===================================
+   2. CSS RESET & BASE STYLES
+   Consistent foundation across browsers
+   =================================== */
+
+/* Modern CSS reset for consistent baseline */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Base typography and document styles */
+html {
+  font-size: 16px; /* Base font size for rem calculations */
+  scroll-behavior: smooth; /* Smooth scrolling for anchor links */
+}
+
+body {
+  font-family: var(--font-family);
+  font-weight: var(--font-weight-regular);
+  font-size: 1rem;
+  line-height: 1.6; /* Optimal line height for readability */
+  color: var(--primary-black);
+  background-color: var(--white);
+  -webkit-font-smoothing: antialiased; /* Better font rendering on macOS */
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===================================
+   3. TYPOGRAPHY SYSTEM
+   Consistent text styles and hierarchy
+   =================================== */
+
+/* Heading styles with proper hierarchy */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: var(--font-weight-bold);
+  line-height: 1.2; /* Tighter line height for headings */
+  margin-bottom: var(--spacing-sm);
+  color: var(--primary-black);
+}
+
+h1 {
+  font-size: 2.5rem; /* 40px */
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 2rem; /* 32px */
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  font-size: 1.5rem; /* 24px */
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Paragraph and text styles */
+p {
+  margin-bottom: var(--spacing-sm);
+  max-width: 65ch; /* Optimal reading width */
+}
+
+/* Link styles with accessibility considerations */
+a {
+  color: var(--primary-dark-moss);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover,
+a:focus {
+  color: var(--secondary-dark-green);
+  text-decoration: underline;
+}
+
+/* Focus styles for accessibility */
+a:focus,
+button:focus,
+input:focus {
+  outline: 2px solid var(--primary-dark-moss);
+  outline-offset: 2px;
+}
+
+/* ===================================
+   4. LAYOUT UTILITIES
+   Reusable container and spacing classes
+   =================================== */
+
+/* Container for consistent max-width and centering */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-sm);
+}
+
+/* ===================================
+   5. HEADER & NAVIGATION
+   Site branding and primary navigation
+   =================================== */
+
+/* Main site header using flexbox layout */
+.site-header {
+  background-color: var(--white);
+  border-bottom: 1px solid var(--light-gray);
+  padding: var(--spacing-sm) 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow-light);
+  
+  /* Flexbox layout for header components */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+  padding-left: var(--spacing-sm);
+  padding-right: var(--spacing-sm);
+}
+
+/* Site branding section */
+.header-brand {
+  flex-shrink: 0; /* Prevent brand from shrinking */
+}
+
+.site-title {
+  font-size: 1.75rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--primary-dark-moss);
+  margin: 0;
+}
+
+.site-subtitle {
+  font-size: 0.875rem;
+  font-weight: var(--font-weight-light);
+  color: var(--neutral-slate);
+  margin: 0;
+  margin-top: -0.25rem;
+}
+
+/* Main navigation styling */
+.main-navigation {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.nav-list {
+  display: flex;
+  list-style: none;
+  gap: var(--spacing-md);
+  margin: 0;
+  padding: 0;
+}
+
+.nav-link {
+  font-weight: var(--font-weight-semibold);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--border-radius-sm);
+  transition: all var(--transition-medium);
+  position: relative;
+}
+
+.nav-link:hover,
+.nav-link:focus {
+  background-color: var(--accent-light-orange);
+  color: var(--primary-black);
+  text-decoration: none;
+}
+
+/* Active navigation state */
+.nav-link[aria-current="page"] {
+  background-color: var(--primary-dark-moss);
+  color: var(--white);
+}
+
+/* Search functionality */
+.search-container {
+  display: flex;
+  align-items: center;
+  background-color: var(--light-gray);
+  border-radius: var(--border-radius-md);
+  padding: var(--spacing-xs);
+  min-width: 250px;
+}
+
+.search-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-family: var(--font-family);
+  font-size: 0.875rem;
+  padding: var(--spacing-xs);
+  outline: none;
+}
+
+.search-input::placeholder {
+  color: var(--neutral-slate);
+}
+
+.search-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  padding: var(--spacing-xs);
+  border-radius: var(--border-radius-sm);
+  transition: background-color var(--transition-fast);
+}
+
+.search-button:hover {
+  background-color: var(--accent-light-orange);
+}
+
+/* ===================================
+   6. HERO SECTION
+   Featured introduction with call-to-action
+   =================================== */
+
+.hero-section {
+  position: relative;
+  min-height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--white);
+  overflow: hidden; /* Ensure background image doesn't overflow */
+}
+
+/* Hero background image implementation */
+.hero-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    135deg,
+    var(--primary-dark-moss) 0%,
+    var(--secondary-dark-green) 100%
+  );
+  z-index: -1;
+}
+
+/* Alternative: Hero image using CSS background (commented for educational purposes) */
+/*
+.hero-image {
+  background-image: url('https://picsum.photos/1400/600?random=hero');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+*/
+
+/* Hero content overlay */
+.hero-content {
+  position: relative;
+  z-index: 10;
+  max-width: 600px;
+  padding: var(--spacing-xl);
+}
+
+.hero-title {
+  font-size: 3rem;
+  font-weight: var(--font-weight-bold);
+  margin-bottom: var(--spacing-md);
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.hero-description {
+  font-size: 1.125rem;
+  font-weight: var(--font-weight-light);
+  margin-bottom: var(--spacing-lg);
+  line-height: 1.7;
+  opacity: 0.9;
+}
+
+/* Hero call-to-action button */
+.hero-button {
+  display: inline-block;
+  background-color: var(--accent-light-orange);
+  color: var(--primary-black);
+  font-weight: var(--font-weight-semibold);
+  font-size: 1.125rem;
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border-radius: var(--border-radius-md);
+  text-decoration: none;
+  transition: all var(--transition-medium);
+  box-shadow: var(--shadow-medium);
+}
+
+.hero-button:hover,
+.hero-button:focus {
+  background-color: var(--white);
+  color: var(--primary-dark-moss);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-heavy);
+  text-decoration: none;
+}
+
+/* ===================================
+   7. PLANTS SHOWCASE SECTION
+   Main content area with plant cards grid
+   =================================== */
+
+.plants-showcase {
+  padding: var(--spacing-xxl) 0;
+  background-color: var(--light-gray);
+}
+
+/* Section headers */
+.section-title {
+  text-align: center;
+  font-size: 2.5rem;
+  color: var(--primary-dark-moss);
+  margin-bottom: var(--spacing-sm);
+}
+
+.section-description {
+  text-align: center;
+  font-size: 1.125rem;
+  color: var(--neutral-slate);
+  max-width: 600px;
+  margin: 0 auto var(--spacing-xl);
+}
+
+/* ===================================
+   8. PLANTS GRID - CSS GRID IMPLEMENTATION
+   Responsive grid layout for plant cards
+   =================================== */
+
+.plants-grid {
+  /* CSS Grid implementation with responsive columns */
+  display: grid;
+  gap: var(--spacing-lg);
+  
+  /* Mobile-first approach: single column on small screens */
+  grid-template-columns: 1fr;
+  
+  /* Auto-fit creates responsive columns that adapt to content */
+  /* minmax ensures minimum card width while allowing flexibility */
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  
+  margin-top: var(--spacing-xl);
+}
+
+/* ===================================
+   9. PLANT CARD COMPONENTS
+   Individual plant information cards
+   =================================== */
+
+.plant-card {
+  background-color: var(--white);
+  border-radius: var(--border-radius-lg);
+  overflow: hidden; /* Ensures image respects border radius */
+  box-shadow: var(--shadow-light);
+  transition: all var(--transition-medium);
+  
+  /* Each card is a flex container for proper content layout */
+  display: flex;
+  flex-direction: column;
+  height: 100%; /* Ensures all cards have equal height in grid */
+}
+
+/* Card hover effects for interactivity */
+.plant-card:hover {
+  transform: translateY(-5px); /* Subtle lift effect */
+  box-shadow: var(--shadow-heavy);
+}
+
+/* Plant card image container */
+.card-image {
+  position: relative;
+  overflow: hidden;
+  height: 200px; /* Fixed height for consistent card appearance */
+}
+
+.card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Ensures images fill space without distortion */
+  transition: transform var(--transition-slow);
+}
+
+/* Image hover effect */
+.plant-card:hover .card-image img {
+  transform: scale(1.05); /* Slight zoom effect on hover */
+}
+
+/* Card content area */
+.card-content {
+  padding: var(--spacing-md);
+  flex: 1; /* Allows content to expand and fill available space */
+  display: flex;
+  flex-direction: column;
+}
+
+/* Plant name (primary heading) */
+.plant-name {
+  font-size: 1.25rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--primary-dark-moss);
+  margin-bottom: var(--spacing-xs);
+}
+
+/* Scientific/Māori name (subtitle) */
+.plant-scientific {
+  font-size: 0.875rem;
+  font-style: italic;
+  color: var(--neutral-slate);
+  margin-bottom: var(--spacing-sm);
+  font-weight: var(--font-weight-light);
+}
+
+/* Plant description */
+.plant-description {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--primary-black);
+  margin-bottom: var(--spacing-md);
+  flex: 1; /* Pushes button to bottom of card */
+}
+
+/* Learn More button */
+.learn-more-btn {
+  background-color: var(--primary-dark-moss);
+  color: var(--white);
+  border: none;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--border-radius-sm);
+  font-family: var(--font-family);
+  font-size: 0.875rem;
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+  transition: all var(--transition-medium);
+  margin-top: auto; /* Pushes button to bottom of card content */
+}
+
+.learn-more-btn:hover,
+.learn-more-btn:focus {
+  background-color: var(--secondary-dark-green);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-light);
+}
+
+/* ===================================
+   10. CONSERVATION SECTION
+   Information about conservation efforts
+   =================================== */
+
+.conservation-section {
+  padding: var(--spacing-xxl) 0;
+  background-color: var(--white);
+}
+
+.conservation-content {
+  text-align: center;
+}
+
+.conservation-description {
+  font-size: 1.125rem;
+  color: var(--neutral-slate);
+  margin: 0 auto var(--spacing-xl);
+  max-width: 700px;
+}
+
+/* Conservation actions grid */
+.conservation-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--spacing-lg);
+  margin-top: var(--spacing-xl);
+}
+
+.action-item {
+  background-color: var(--light-gray);
+  padding: var(--spacing-lg);
+  border-radius: var(--border-radius-md);
+  text-align: center;
+}
+
+.action-item h3 {
+  color: var(--primary-dark-moss);
+  margin-bottom: var(--spacing-sm);
+}
+
+.action-item p {
+  color: var(--neutral-slate);
+  font-size: 0.875rem;
+}
+
+/* ===================================
+   11. FOOTER
+   Site footer with contact and acknowledgments
+   =================================== */
+
+.site-footer {
+  background-color: var(--primary-black);
+  color: var(--white);
+  padding: var(--spacing-xxl) 0 var(--spacing-lg);
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--spacing-xl);
+  margin-bottom: var(--spacing-xl);
+}
+
+.footer-section h3 {
+  color: var(--accent-light-orange);
+  font-size: 1.125rem;
+  margin-bottom: var(--spacing-sm);
+}
+
+.footer-description,
+.cultural-acknowledgment {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Cultural acknowledgment styling */
+.cultural-acknowledgment {
+  font-style: italic;
+  border-left: 3px solid var(--accent-light-orange);
+  padding-left: var(--spacing-sm);
+}
+
+/* Footer links */
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links li {
+  margin-bottom: var(--spacing-xs);
+}
+
+.footer-links a {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.875rem;
+  transition: color var(--transition-fast);
+}
+
+.footer-links a:hover,
+.footer-links a:focus {
+  color: var(--accent-light-orange);
+}
+
+/* Footer bottom section */
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: var(--spacing-md);
+  text-align: center;
+}
+
+.copyright {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin: 0;
+}
+
+/* ===================================
+   12. RESPONSIVE DESIGN - MEDIA QUERIES
+   Mobile-first responsive breakpoints
+   =================================== */
+
+/* Tablet styles (768px and up) */
+@media screen and (min-width: 768px) {
+  /* Enhanced header layout for tablets */
+  .site-header {
+    padding: var(--spacing-md) var(--spacing-lg);
+  }
+  
+  /* Plants grid: 2 columns on tablets */
+  .plants-grid {
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: var(--spacing-xl);
+  }
+  
+  /* Hero section adjustments */
+  .hero-title {
+    font-size: 3.5rem;
+  }
+  
+  .hero-content {
+    padding: var(--spacing-xxl);
+  }
+}
+
+/* Desktop styles (1024px and up) */
+@media screen and (min-width: 1024px) {
+  /* Full desktop header layout */
+  .site-header {
+    padding: var(--spacing-lg) var(--spacing-xl);
+  }
+  
+  /* Plants grid: optimal 3-4 columns on desktop */
+  .plants-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--spacing-xl);
+  }
+  
+  /* Enhanced typography for larger screens */
+  .section-title {
+    font-size: 3rem;
+  }
+  
+  .hero-title {
+    font-size: 4rem;
+  }
+  
+  /* Improved card hover effects on desktop */
+  .plant-card:hover {
+    transform: translateY(-8px);
+  }
+}
+
+/* Large desktop styles (1200px and up) */
+@media screen and (min-width: 1200px) {
+  .container {
+    padding: 0 var(--spacing-md);
+  }
+  
+  /* Maximum 4 columns for optimal readability */
+  .plants-grid {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    max-width: 1400px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* Mobile-specific adjustments */
+@media screen and (max-width: 767px) {
+  /* Simplified mobile header */
+  .site-header {
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    text-align: center;
+  }
+  
+  .main-navigation {
+    order: 2;
+  }
+  
+  .search-container {
+    order: 3;
+    min-width: auto;
+    width: 100%;
+    max-width: 300px;
+  }
+  
+  /* Mobile navigation adjustments */
+  .nav-list {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--spacing-sm);
+  }
+  
+  /* Mobile hero adjustments */
+  .hero-title {
+    font-size: 2rem;
+  }
+  
+  .hero-content {
+    padding: var(--spacing-lg);
+  }
+  
+  /* Single column grid on mobile */
+  .plants-grid {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+  }
+  
+  /* Conservation actions stack on mobile */
+  .conservation-actions {
+    grid-template-columns: 1fr;
+  }
+  
+  /* Footer sections stack on mobile */
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-lg);
+    text-align: center;
+  }
+}
+
+/* ===================================
+   13. ACCESSIBILITY ENHANCEMENTS
+   Additional styles for better accessibility
+   =================================== */
+
+/* Improved focus indicators */
+*:focus {
+  outline: 2px solid var(--primary-dark-moss);
+  outline-offset: 2px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .plant-card {
+    border: 2px solid var(--primary-black);
+  }
+  
+  .hero-button {
+    border: 2px solid var(--primary-black);
+  }
+}
+
+/* Reduced motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Print styles for educational materials */
+@media print {
+  .site-header,
+  .search-container,
+  .hero-section,
+  .site-footer {
+    display: none;
+  }
+  
+  .plants-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-md);
+  }
+  
+  .plant-card {
+    break-inside: avoid;
+  }
+  
+  body {
+    font-size: 12pt;
+    line-height: 1.4;
+    color: black;
+    background: white;
+  }
+}

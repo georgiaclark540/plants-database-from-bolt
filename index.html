@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover New Zealand's native plants - from ancient Kauri trees to delicate silver ferns. Learn about Aotearoa's unique flora and conservation efforts.">
+    <title>Aotearoa Plants Database | New Zealand Native Flora</title>
+    
+    <!-- Google Fonts - Mulish font family as specified -->
+    <link href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+    
+    <!-- Link to our CSS file -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- HEADER SECTION -->
+    <!-- Semantic header element containing site branding and main navigation -->
+    <header class="site-header">
+        <!-- Main site title and branding -->
+        <div class="header-brand">
+            <h1 class="site-title">Aotearoa Plants</h1>
+            <p class="site-subtitle">Native Flora Database</p>
+        </div>
+        
+        <!-- Primary navigation menu -->
+        <nav class="main-navigation" role="navigation" aria-label="Main site navigation">
+            <ul class="nav-list">
+                <li><a href="#home" class="nav-link" aria-current="page">Home</a></li>
+                <li><a href="#trees" class="nav-link">Trees</a></li>
+                <li><a href="#ferns" class="nav-link">Ferns</a></li>
+                <li><a href="#flowers" class="nav-link">Flowers</a></li>
+                <li><a href="#coastal" class="nav-link">Coastal</a></li>
+                <li><a href="#conservation" class="nav-link">Conservation</a></li>
+            </ul>
+        </nav>
+        
+        <!-- Search functionality placeholder -->
+        <div class="search-container">
+            <input type="search" placeholder="Search plants..." class="search-input" aria-label="Search plants">
+            <button type="submit" class="search-button" aria-label="Submit search">🔍</button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT AREA -->
+    <!-- Semantic main element wrapping all primary page content -->
+    <main class="main-content" role="main">
+        
+        <!-- HERO SECTION -->
+        <!-- Featured introduction section with compelling imagery and welcome message -->
+        <section class="hero-section" aria-labelledby="hero-heading">
+            <div class="hero-content">
+                <h2 id="hero-heading" class="hero-title">Discover Aotearoa's Native Flora</h2>
+                <p class="hero-description">
+                    Explore New Zealand's unique plant kingdom, from ancient Kauri forests to delicate alpine flowers. 
+                    Our database celebrates the rich biodiversity that makes Aotearoa's landscapes truly extraordinary.
+                </p>
+                <a href="#plants-grid" class="hero-button">Explore Plants</a>
+            </div>
+            <!-- Hero background image using CSS for better performance -->
+            <div class="hero-image" role="img" aria-label="Lush New Zealand native forest with ferns and moss"></div>
+        </section>
+
+        <!-- PLANTS SHOWCASE SECTION -->
+        <!-- Grid layout displaying featured native plants -->
+        <section class="plants-showcase" aria-labelledby="showcase-heading">
+            <div class="container">
+                <h2 id="showcase-heading" class="section-title">Featured Native Plants</h2>
+                <p class="section-description">
+                    From towering giants to intricate ground covers, discover the plants that define New Zealand's natural heritage.
+                </p>
+                
+                <!-- PLANTS GRID -->
+                <!-- Responsive CSS Grid containing plant information cards -->
+                <div id="plants-grid" class="plants-grid" role="region" aria-label="Native plants showcase">
+                    
+                    <!-- PLANT CARD 1: Silver Fern -->
+                    <article class="plant-card" role="article">
+                        <div class="card-image">
+                            <img src="https://picsum.photos/400/300?random=1" alt="Silver fern fronds with distinctive silver undersides" loading="lazy">
+                        </div>
+                        <div class="card-content">
+                            <h3 class="plant-name">Silver Fern</h3>
+                            <p class="plant-scientific">Cyathea dealbata | Ponga</p>
+                            <p class="plant-description">
+                                New Zealand's national symbol, the silver fern displays stunning silver-white undersides that shimmer in forest light.
+                            </p>
+                            <button class="learn-more-btn" aria-label="Learn more about Silver Fern">Learn More</button>
+                        </div>
+                    </article>
+
+                    <!-- PLANT CARD 2: Kauri Tree -->
+                    <article class="plant-card" role="article">
+                        <div class="card-image">
+                            <img src="https://picsum.photos/400/300?random=2" alt="Massive Kauri tree trunk in native forest" loading="lazy">
+                        </div>
+                        <div class="card-content">
+                            <h3 class="plant-name">Kauri</h3>
+                            <p class="plant-scientific">Agathis australis</p>
+                            <p class="plant-description">
+                                Ancient giants that can live over 2,000 years. These magnificent trees are among the largest in the Southern Hemisphere.
+                            </p>
+                            <button class="learn-more-btn" aria-label="Learn more about Kauri">Learn More</button>
+                        </div>
+                    </article>
+
+                    <!-- PLANT CARD 3: Pohutukawa -->
+                    <article class="plant-card" role="article">
+                        <div class="card-image">
+                            <img src="https://picsum.photos/400/300?random=3" alt="Pohutukawa tree with bright red flowers" loading="lazy">
+                        </div>
+                        <div class="card-content">
+                            <h3 class="plant-name">Pōhutukawa</h3>
+                            <p class="plant-scientific">Metrosideros excelsa</p>
+                            <p class="plant-description">
+                                The Christmas tree of New Zealand, bursting with crimson flowers during summer months along coastal areas.
+                            </p>
+                            <button class="learn-more-btn" aria-label="Learn more about Pōhutukawa">Learn More</button>
+                        </div>
+                    </article>
+
+                    <!-- PLANT CARD 4: Harakeke (Flax) -->
+                    <article class="plant-card" role="article">
+                        <div class="card-image">
+                            <img src="https://picsum.photos/400/300?random=4" alt="New Zealand flax plant with long, sword-like leaves" loading="lazy">
+                        </div>
+                        <div class="card-content">
+                            <h3 class="plant-name">New Zealand Flax</h3>
+                            <p class="plant-scientific">Phormium tenax | Harakeke</p>
+                            <p class="plant-description">
+                                Culturally significant plant used by Māori for weaving. Its strong fibers create beautiful traditional artworks.
+                            </p>
+                            <button class="learn-more-btn" aria-label="Learn more about Harakeke">Learn More</button>
+                        </div>
+                    </article>
+
+                    <!-- PLANT CARD 5: Manuka -->
+                    <article class="plant-card" role="article">
+                        <div class="card-image">
+                            <img src="https://picsum.photos/400/300?random=5" alt="Manuka shrub with small white flowers" loading="lazy">
+                        </div>
+                        <div class="card-content">
+                            <h3 class="plant-name">Mānuka</h3>
+                            <p class="plant-scientific">Leptospermum scoparium</p>
+                            <p class="plant-description">
+                                Famous for its medicinal honey, this hardy shrub produces delicate white or pink flowers and thrives in diverse conditions.
+                            </p>
+                            <button class="learn-more-btn" aria-label="Learn more about Mānuka">Learn More</button>
+                        </div>
+                    </article>
+
+                    <!-- PLANT CARD 6: Kowhai -->
+                    <article class="plant-card" role="article">
+                        <div class="card-image">
+                            <img src="https://picsum.photos/400/300?random=6" alt="Kowhai tree with distinctive yellow flowers" loading="lazy">
+                        </div>
+                        <div class="card-content">
+                            <h3 class="plant-name">Kōwhai</h3>
+                            <p class="plant-scientific">Sophora microphylla</p>
+                            <p class="plant-description">
+                                New Zealand's unofficial national flower, producing cascades of golden-yellow blooms that attract native birds.
+                            </p>
+                            <button class="learn-more-btn" aria-label="Learn more about Kōwhai">Learn More</button>
+                        </div>
+                    </article>
+
+                    <!-- PLANT CARD 7: Cabbage Tree -->
+                    <article class="plant-card" role="article">
+                        <div class="card-image">
+                            <img src="https://picsum.photos/400/300?random=7" alt="Cabbage tree with distinctive palm-like appearance" loading="lazy">
+                        </div>
+                        <div class="card-content">
+                            <h3 class="plant-name">Cabbage Tree</h3>
+                            <p class="plant-scientific">Cordyline australis | Tī kōuka</p>
+                            <p class="plant-description">
+                                Distinctive palm-like tree with sword-shaped leaves and fragrant white flower clusters, found throughout New Zealand.
+                            </p>
+                            <button class="learn-more-btn" aria-label="Learn more about Cabbage Tree">Learn More</button>
+                        </div>
+                    </article>
+
+                    <!-- PLANT CARD 8: Nikau Palm -->
+                    <article class="plant-card" role="article">
+                        <div class="card-image">
+                            <img src="https://picsum.photos/400/300?random=8" alt="Nikau palm with characteristic feathery fronds" loading="lazy">
+                        </div>
+                        <div class="card-content">
+                            <h3 class="plant-name">Nikau Palm</h3>
+                            <p class="plant-scientific">Rhopalostylis sapida | Nīkau</p>
+                            <p class="plant-description">
+                                New Zealand's only native palm, creating tropical-like scenes in temperate forests with its graceful feathery fronds.
+                            </p>
+                            <button class="learn-more-btn" aria-label="Learn more about Nikau Palm">Learn More</button>
+                        </div>
+                    </article>
+
+                    <!-- PLANT CARD 9: Tussock Grass -->
+                    <article class="plant-card" role="article">
+                        <div class="card-image">
+                            <img src="https://picsum.photos/400/300?random=9" alt="Golden tussock grass in alpine landscape" loading="lazy">
+                        </div>
+                        <div class="card-content">
+                            <h3 class="plant-name">Tussock Grass</h3>
+                            <p class="plant-scientific">Festuca novae-zelandiae</p>
+                            <p class="plant-description">
+                                Hardy alpine grasses that create the iconic golden landscapes of New Zealand's high country and mountain regions.
+                            </p>
+                            <button class="learn-more-btn" aria-label="Learn more about Tussock Grass">Learn More</button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONSERVATION SECTION -->
+        <!-- Information about conservation efforts and threats -->
+        <section class="conservation-section" aria-labelledby="conservation-heading">
+            <div class="container">
+                <h2 id="conservation-heading" class="section-title">Conservation Efforts</h2>
+                <div class="conservation-content">
+                    <p class="conservation-description">
+                        New Zealand's unique flora faces challenges from introduced species, habitat loss, and climate change. 
+                        Conservation efforts focus on protecting native ecosystems and restoring natural habitats.
+                    </p>
+                    <div class="conservation-actions">
+                        <div class="action-item">
+                            <h3>Habitat Restoration</h3>
+                            <p>Community-led replanting initiatives across the country</p>
+                        </div>
+                        <div class="action-item">
+                            <h3>Pest Control</h3>
+                            <p>Managing introduced species that threaten native plants</p>
+                        </div>
+                        <div class="action-item">
+                            <h3>Education</h3>
+                            <p>Raising awareness about the importance of native flora</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER SECTION -->
+    <!-- Semantic footer with contact information and acknowledgments -->
+    <footer class="site-footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-content">
+                <!-- Contact and copyright information -->
+                <div class="footer-section">
+                    <h3 class="footer-title">Aotearoa Plants Database</h3>
+                    <p class="footer-description">
+                        Celebrating and preserving knowledge of New Zealand's native flora for future generations.
+                    </p>
+                </div>
+                
+                <!-- Cultural acknowledgment -->
+                <div class="footer-section">
+                    <h3 class="footer-title">Acknowledgments</h3>
+                    <p class="cultural-acknowledgment">
+                        We acknowledge the mana and wisdom of Māori as tangata whenua, 
+                        and their deep connection to Aotearoa's native plants.
+                    </p>
+                </div>
+                
+                <!-- Links and resources -->
+                <div class="footer-section">
+                    <h3 class="footer-title">Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="#conservation">Conservation Groups</a></li>
+                        <li><a href="#education">Educational Materials</a></li>
+                        <li><a href="#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Copyright notice -->
+            <div class="footer-bottom">
+                <p class="copyright">
+                    &copy; 2025 Aotearoa Plants Database. Created for educational purposes. 
+                    Plant information compiled with respect for indigenous knowledge.
+                </p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
