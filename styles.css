@@ -10,11 +10,11 @@
 :root {
   /* Color Palette - Inspired by New Zealand's natural landscapes */
   --primary-dark-moss: #536A3A;      /* Deep forest green */
-  --primary-black: #181A13;          /* Rich dark text */
+  --primary-pink: #f594e0;          /* bright pink */
   --secondary-dark-green: #27331F;   /* Dark accent green */
   --neutral-slate: #70798C;          /* Muted blue-gray */
-  --accent-light-orange: #FCD0A1;    /* Warm highlight color */
-  --white: #FFFFFF;                  /* Pure white */
+  --accent-light-orange: #41372b;    /* Warm highlight color */
+  --white: #ffb1e9;                  /* Pure white */
   --light-gray: #F5F5F5;            /* Soft background gray */
   
   /* Typography Scale */
@@ -153,7 +153,7 @@ input:focus {
 
 /* Main site header using flexbox layout */
 .site-header {
-  background-color: var(--white);
+  background-color: #c8c8c8;
   border-bottom: 1px solid var(--light-gray);
   padding: var(--spacing-sm) 0;
   position: sticky;
@@ -359,7 +359,7 @@ input:focus {
 
 .plants-showcase {
   padding: var(--spacing-xxl) 0;
-  background-color: var(--light-gray);
+  background-color: #bfbebe;
 }
 
 /* Section headers */
